@@ -13,9 +13,19 @@ public class constants {
     //Intake Constants
     @Configurable
     public static class intake {
-        public static double servo_up=0.29;//I'm not super used to using enum, lmk if variables like this should go here
+        public static double servo_up=0.24;//I'm not super used to using enum, lmk if variables like this should go here
         public static double servo_down=0.5;
         public static double servo_offset=0.02;//left and right servo offset
+
+        // Transfer stall detection
+        public static double STALL_AMPS = 5;           // TUNE: current above this = balls stuck
+        public static double STALL_START_IGNORE = 0.1;   // TUNE: seconds to ignore startup current spike
+        public static double STALL_CONFIRM_TIME = 0.2;  // TUNE: seconds current must stay high to count as full
+
+        // Front stall detection
+        public static double FRONT_STALL_AMPS = 2.7;           // TUNE: current above this = front balls stuck
+        public static double FRONT_STALL_START_IGNORE = 0.1; // TUNE: seconds to ignore startup current spike
+        public static double FRONT_STALL_CONFIRM_TIME = 0.2; // TUNE: seconds current must stay high to count as full
     }
 
     public enum INTAKE_PRESETS {
@@ -37,7 +47,7 @@ public class constants {
         public static double Hood_pos = 0;     // where the hood is currently commanded
 
         // Flywheel control gains
-        public static double kS = 0.07;              // TUNE: static friction power
+        public static double kS = 0.065;              // TUNE: static friction power
         public static double kV = 0.00039;         // TUNE: power per tick/sec (starting guess = 1 / 2800 for a 6000 rpm, 28 tick/rev motor)
         public static double kP = 0.0001;           // TUNE: proportional gain on velocity error
         public static double CLAMP_NEG_POWER = 0.0; // lowest power allowed (0 = never reverse-brake the flywheel)
@@ -47,8 +57,8 @@ public class constants {
         public static double MAX_ANGLE = 1;
 
         // Stopper servo
-        public static double STOP = 0.0;            // TUNE: stopper blocking the ball
-        public static double PASSTHROUGH = 0.5;     // TUNE: stopper open, ball can feed into the flywheel
+        public static double STOP = 0.6;            // TUNE: stopper blocking the ball
+        public static double PASSTHROUGH = 0.45;     // TUNE: stopper open, ball can feed into the flywheel
     }
 
     public enum HOOD {

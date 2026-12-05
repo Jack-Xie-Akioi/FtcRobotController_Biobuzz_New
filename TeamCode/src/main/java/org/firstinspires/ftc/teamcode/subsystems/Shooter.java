@@ -40,7 +40,7 @@ public class Shooter {
         motor.setDirection(DcMotorEx.Direction.REVERSE);
 
         hood = map.get(Servo.class, "ShooterHood");
-        //stopper = map.get(Servo.class, "Stopper");
+        stopper = map.get(Servo.class, "Stopper");
 
         timer = new ElapsedTime();
         timer.reset();
@@ -159,7 +159,7 @@ public class Shooter {
         motor.setPower(power);
     }
 
-    public void setStopper(boolean isStopped) {
+    public void setStopper(boolean isStopped) { //true is STOP, false is Passthrough
         if (!isStopped) {
             stopper.setPosition(constants.shooter.PASSTHROUGH);
             stopped = false;

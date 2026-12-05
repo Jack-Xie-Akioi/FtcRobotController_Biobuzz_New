@@ -17,7 +17,7 @@ public class Turret {
     private Servo right;
 
     //Constants
-    public static double SERVO_TO_TURRET_RATIO = 1.333333333;
+    public static double SERVO_TO_TURRET_RATIO = 1.2;
 
     public static double SERVO_DELTA = 0.0;
 
@@ -85,7 +85,7 @@ public class Turret {
     }
 
     public double angleToServoPosition(double angle) {
-        return SERVO_ZERO + (angle / SERVO_TO_TURRET_RATIO) / (355);
+        return SERVO_ZERO + (angle / SERVO_TO_TURRET_RATIO) / (350);
     }
 
     private double clamp(double pos, double low, double high) {
