@@ -71,4 +71,24 @@ public class constants {
     public enum FLYWHEEL {
         ON, OFF
     }
+
+    //Turret Aim Constants
+    //Auto Aim Constants
+    @Configurable
+    public static class aim {
+        public static double FIELD_SIZE = 141.5;   // field is 141.5 x 141.5 inches
+
+        // FILL IN: Lower RED goal pose (inches, Pedro coordinates)
+        public static double RED_GOAL_X = 58;
+        public static double RED_GOAL_Y = 52;
+
+        // FILL IN: turret center measured from robot center (inches)
+        // x = forward (+) / back (-), y = left (+) / right (-)
+        public static double TURRET_OFFSET_X = -2.0866141732283464566929133858267716535433070866142; //53mm
+        public static double TURRET_OFFSET_Y = 0;
+    }
+
+    public enum ALLIANCE {
+        RED, BLUE
+    }
 }

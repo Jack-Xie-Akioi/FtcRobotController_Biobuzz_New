@@ -117,11 +117,12 @@ public class Intake {
                 break;
             case TRANSFER:
                 intakeState = "TRANSFER";
+                resetTransfer();
                 setPower(constants.intake.Transferpower);
                 if (transferFull) transfer.setPower(0); // don't push on full transfer
                 if (frontFull) front.setPower(0);       // don't push on full front
-                servoL.setPosition(constants.intake.servo_down-constants.intake.servo_offset);
-                servoR.setPosition(constants.intake.servo_down);
+                servoL.setPosition(constants.intake.servo_up-constants.intake.servo_offset);
+                servoR.setPosition(constants.intake.servo_up);
                 break;
             case OFF:
                 intakeState= "OFF";
