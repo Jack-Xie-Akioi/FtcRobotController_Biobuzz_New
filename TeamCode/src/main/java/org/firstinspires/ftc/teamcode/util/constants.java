@@ -36,6 +36,11 @@ public class constants {
         ON,OFF,OUT,TRANSFER;//work out how enum works
     }
 
+    @Configurable
+    public enum INTAKE_EXTENSION {
+        ON;
+    }
+
     //Shooter Constants
     @Configurable
     public static class shooter {
@@ -52,6 +57,7 @@ public class constants {
 
         // Hood servo
         public static double MIN_ANGLE = 0.1;
+        public static double MAX_ANGLE = 1;
 
         // Stopper servo
         public static double STOP = 0.6;            // TUNE: stopper blocking the ball
