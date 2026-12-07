@@ -44,7 +44,7 @@ public class AutoAimTest extends OpMode {
     @Override
     public void loop() {
         // drive (robot-centric)
-        follower.manual(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+        follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
         follower.update();
 
         // aim
