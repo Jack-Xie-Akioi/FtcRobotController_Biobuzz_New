@@ -135,12 +135,15 @@ public class Turret {
         Pose turretPose = robot.compose(offset);
 
         // The typed goal is the LOWER one; its mirrored partner is the UPPER one
-        // Robot above the mid line -> aim at upper goal
-        // Robot on or below the mid line -> aim at lower goal
+        // Robot clearly above the mid line -> aim at upper goal
+        // Robot clearly below the mid line -> aim at lower goal
+        // Inside the dead zone -> keep the goal we already had (hysteresis),
+        // so small pose errors near the middle don't make the turret twitch
         double midLine = constants.aim.FIELD_SIZE / 2;
-        if (robot.y() > midLine) {
+        double buffer = constants.aim.GOAL_SWITCH_BUFFER;
+        if (robot.y() > midLine + buffer) {
             aimingUpper = true;
-        } else {
+        } else if (robot.y() < midLine - buffer) {
             aimingUpper = false;
         }
         Pose goal = goalPose(alliance, aimingUpper);

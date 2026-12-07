@@ -86,6 +86,10 @@ public class constants {
         // x = forward (+) / back (-), y = left (+) / right (-)
         public static double TURRET_OFFSET_X = -2.0866141732283464566929133858267716535433070866142; //53mm
         public static double TURRET_OFFSET_Y = 0;
+
+        // Dead zone (inches) around the mid line before switching between upper and lower goal.
+        // Stops the turret from flipping back and forth when the robot sits near the middle.
+        public static double GOAL_SWITCH_BUFFER = 3;
     }
 
     public enum ALLIANCE {
