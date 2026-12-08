@@ -57,6 +57,7 @@ public class EverythingTest extends OpMode {
         }
         else if (gamepad1.right_trigger > 0) {
             // INTAKE
+            shooter.setStopper(true);
             setIntake(constants.INTAKE_PRESETS.ON);
         }
         else {
@@ -69,8 +70,6 @@ public class EverythingTest extends OpMode {
         // Stopper: open when all 4 balls are loaded, or while shooting. Closed otherwise.
         if (intake.isFull() || gamepad1.left_trigger > 0) {
             shooter.setStopper(false); // open
-        } else {
-            shooter.setStopper(true);  // closed
         }
 
         panelsTelemetry.debug("Target RPM", constants.shooter.TARGET_RPM);
