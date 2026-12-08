@@ -12,22 +12,14 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.constants;
 
-/*
- * Gamepad 1 controls:
- *   Right trigger (hold) = intake ON, stopper closed (stops by itself when full)
- *   Left trigger  (hold) = rapid fire: open stopper, wait TRANSFER_DELAY, then TRANSFER
- *   Nothing held         = intake OFF, stopper closed
- *   Both held            = left trigger (shooting) wins
- */
+// Right trigger = intake
+// Left trigger  = open stopper, wait, then transfer (shoot)
 @TeleOp(name = "Everything Test")
 @Configurable
 public class EverythingTest extends OpMode {
     public static int m = 0;
-    public static double Turret_Angle=0;
-
-    // Tunable on Panels
-    public static double TRANSFER_DELAY = 0.5;     // seconds the stopper is open before the transfer starts
-    public static double TRIGGER_THRESHOLD = 0.1;  // how far a trigger must be pressed to count
+    public static double Turret_Angle = 0;
+    public static double TRANSFER_DELAY = 0.5; // seconds to wait after opening the stopper
 
     private TelemetryManager panelsTelemetry;
 
@@ -35,17 +27,11 @@ public class EverythingTest extends OpMode {
     private Shooter shooter;
     private Turret turret;
 
+    private ElapsedTime shootTimer = new ElapsedTime();
+    private boolean shooting = false;
     private constants.INTAKE_PRESETS lastIntakeState = null;
 
-    private final ElapsedTime shootTimer = new ElapsedTime(); // time since left trigger was pressed
-    private boolean wasShooting = false;
-    private boolean stopperOpen = false;
-
-    // Debug: were the full flags cleared when the transfer started?
-    private String fullClearedOnTransfer = "not run yet";
-
     public void init() {
-
         panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
 
         intake = new Intake();
@@ -64,65 +50,48 @@ public class EverythingTest extends OpMode {
     }
 
     public void loop() {
-
         shooter.update();
 
         turret.periodic();
         turret.setTargetAngle(Turret_Angle);
 
-        // ---------- Gamepad: pick what the intake and stopper should do ----------
-        boolean shooting = gamepad1.left_trigger > TRIGGER_THRESHOLD;
-        boolean intaking = gamepad1.right_trigger > TRIGGER_THRESHOLD;
+        if (gamepad1.left_trigger > 0.1) {
+            // SHOOT
+            if (!shooting) {
+                shooting = true;
+                shootTimer.reset(); // start the timer when the trigger is first pressed
+            }
+            shooter.setStopper(false); // open stopper
 
-        if (shooting && !wasShooting) {
-            shootTimer.reset(); // left trigger just got pressed: start counting
-        }
-        wasShooting = shooting;
-
-        constants.INTAKE_PRESETS wanted;
-        if (shooting) {
-            stopperOpen = true; // step 1: open the stopper right away
-            if (shootTimer.seconds() >= TRANSFER_DELAY) {
-                wanted = constants.INTAKE_PRESETS.TRANSFER; // step 2: after the delay, feed the balls
+            if (shootTimer.seconds() > TRANSFER_DELAY) {
+                setIntake(constants.INTAKE_PRESETS.TRANSFER); // also clears the full flags
             } else {
-                wanted = constants.INTAKE_PRESETS.OFF;      // still waiting for the stopper to open
-            }
-        } else if (intaking) {
-            stopperOpen = false;
-            wanted = constants.INTAKE_PRESETS.ON;
-        } else {
-            stopperOpen = false;
-            wanted = constants.INTAKE_PRESETS.OFF;
-        }
-
-        shooter.setStopper(!stopperOpen); // setStopper(true) = blocked, false = passthrough
-
-        // Only call setIntake when the state changes, so a full intake stays stopped
-        // (calling ON every loop would restart the motors after the auto stop)
-        if (wanted != lastIntakeState) {
-            intake.setIntake(wanted);
-            lastIntakeState = wanted;
-
-            if (wanted == constants.INTAKE_PRESETS.TRANSFER) {
-                // setIntake(TRANSFER) calls resetTransfer(), so both flags should be false now
-                boolean cleared = !intake.isTransferFull() && !intake.isFrontFull();
-                fullClearedOnTransfer = cleared ? "YES" : "NO - flags still set!";
+                setIntake(constants.INTAKE_PRESETS.OFF); // wait for the stopper to open
             }
         }
+        else if (gamepad1.right_trigger > 0.1) {
+            // INTAKE
+            shooting = false;
+            shooter.setStopper(true); // close stopper
+            setIntake(constants.INTAKE_PRESETS.ON);
+        }
+        else {
+            // NOTHING PRESSED
+            shooting = false;
+            shooter.setStopper(true); // close stopper
+            setIntake(constants.INTAKE_PRESETS.OFF);
+        }
 
-        intake.update(); // stall detection + auto stop when full
+        intake.update(); // stops the intake by itself when full
 
-        // ---------- Telemetry ----------
         panelsTelemetry.debug("Target RPM", constants.shooter.TARGET_RPM);
         panelsTelemetry.debug("Acutual RPM", shooter.getRPM());
         panelsTelemetry.debug("Caculated Power", shooter.calculate());
         panelsTelemetry.debug("Intake State", intake.getIntakeState());
-        panelsTelemetry.debug("Stopper", stopperOpen ? "OPEN" : "CLOSED");
-        panelsTelemetry.debug("Shoot timer (s)", shooting ? shootTimer.seconds() : 0);
+        panelsTelemetry.debug("Shooting", shooting);
         panelsTelemetry.debug("Transfer Full", intake.isTransferFull());
         panelsTelemetry.debug("Front Full", intake.isFrontFull());
-        panelsTelemetry.debug("All 4 loaded", intake.isFull());
-        panelsTelemetry.debug("Full cleared on transfer", fullClearedOnTransfer);
+        // Debug: while shooting, Transfer Full and Front Full should both be false
 
         panelsTelemetry.addData("Target", constants.shooter.TARGET_RPM);
         panelsTelemetry.addData("Actual", shooter.getRPM());
@@ -130,5 +99,14 @@ public class EverythingTest extends OpMode {
         panelsTelemetry.addData("Transfer Amps", intake.getTransferAmps());
         panelsTelemetry.addData("Front Amps", intake.getFrontAmps());
         panelsTelemetry.update(telemetry);
+    }
+
+    // Only change the intake when the state is different from last time.
+    // If we called setIntake(ON) every loop, it would turn the motors back on after the auto stop.
+    private void setIntake(constants.INTAKE_PRESETS state) {
+        if (state != lastIntakeState) {
+            intake.setIntake(state);
+            lastIntakeState = state;
+        }
     }
 }
