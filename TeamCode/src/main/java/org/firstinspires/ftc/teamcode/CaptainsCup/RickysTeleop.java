@@ -81,26 +81,26 @@ public class RickysTeleop extends OpMode{
 
         if(gamepad1.left_trigger > 0){
             Intake1.setPower(-1);
+            Intake2.setPower(0);
         }
         else if(gamepad1.left_bumper){
             Intake1.setPower(1);
+            Intake2.setPower(0);
         }
-        else{
-            Intake1.setPower(0);
-        }
-        if(gamepad1.right_trigger > 0){
+        else if(gamepad1.right_trigger > 0){
             Intake2.setPower(1);
             Intake1.setPower(-1);
         }
         else{
+            Intake1.setPower(0);
             Intake2.setPower(0);
         }
 
-        FrontLeft.setPower((x+y+rx));
-        FrontRight.setPower((y-x-rx));
-        BackLeft.setPower((y-x+rx));
-        BackRight.setPower((y+x-rx));
-
+        double denominator = Math.max(Math.abs(x) + Math.abs(y) + Math.abs(rx), 1.0);
+        FrontLeft.setPower((y + x + rx) / denominator);
+        FrontRight.setPower((y - x - rx) / denominator);
+        BackLeft.setPower((y - x + rx) / denominator);
+        BackRight.setPower((y + x - rx) / denominator);
     }
 
 }
