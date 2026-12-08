@@ -18,7 +18,7 @@ import org.firstinspires.ftc.teamcode.util.constants;
 @Configurable
 public class AutoAimTest extends OpMode {
 
-    public static constants.ALLIANCE Alliance = constants.ALLIANCE.BLUE;
+    public static constants.ALLIANCE Alliance = constants.ALLIANCE.RED;
 
     // FILL IN: where the robot starts (inches, Pedro coordinates, heading in DEGREES)
     public static double Start_X = 141.5/2;
