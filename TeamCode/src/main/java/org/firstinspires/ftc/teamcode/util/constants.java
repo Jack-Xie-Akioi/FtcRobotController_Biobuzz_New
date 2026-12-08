@@ -23,12 +23,12 @@ public class constants {
         // Transfer stall detection
         public static double STALL_AMPS = 5;           // TUNE: current above this = balls stuck
         public static double STALL_START_IGNORE = 0.1;   // TUNE: seconds to ignore startup current spike
-        public static double STALL_CONFIRM_TIME = 0.2;  // TUNE: seconds current must stay high to count as full
+        public static double STALL_CONFIRM_TIME = 0.1;  // TUNE: seconds current must stay high to count as full
 
         // Front stall detection
         public static double FRONT_STALL_AMPS = 2.7;           // TUNE: current above this = front balls stuck
         public static double FRONT_STALL_START_IGNORE = 0.1; // TUNE: seconds to ignore startup current spike
-        public static double FRONT_STALL_CONFIRM_TIME = 0.2; // TUNE: seconds current must stay high to count as full
+        public static double FRONT_STALL_CONFIRM_TIME = 0.1; // TUNE: seconds current must stay high to count as full
     }
 
     public enum INTAKE_PRESETS {

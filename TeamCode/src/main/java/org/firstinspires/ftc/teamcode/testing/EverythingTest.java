@@ -49,13 +49,15 @@ public class EverythingTest extends OpMode {
         shooter.update();
 
         turret.periodic();
+
+
         turret.setTargetAngle(Turret_Angle);
 
         if (gamepad1.left_trigger > 0) {
             // SHOOT (stopper is already open because the intake is full)
             setIntake(constants.INTAKE_PRESETS.TRANSFER); // also clears the full flags
         }
-        else if (gamepad1.right_trigger > 0) {
+        else if (!intake.isFull() && gamepad1.right_trigger > 0) {
             // INTAKE
             shooter.setStopper(true);
             setIntake(constants.INTAKE_PRESETS.ON);
