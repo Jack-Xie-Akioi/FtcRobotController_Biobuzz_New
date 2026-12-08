@@ -26,8 +26,8 @@ public class Turret {
     public static double SERVO_DELTA = 0.0;
 
     public static int DIRECTION = -1;//determiend by Axon Servo Behavior
-    public static double SERVO_MAX = 0.85;
-    public static double SERVO_MIN = 0.15;
+    public static double SERVO_MAX = 1;
+    public static double SERVO_MIN = 0;
     public static double SERVO_ZERO = 0.5;
 
     private double target;//angle in degrees

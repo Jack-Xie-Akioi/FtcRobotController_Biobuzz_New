@@ -14,7 +14,7 @@ public class constants {
     @Configurable
     public static class intake {
         public static double Intakepower=1;
-        public static double Transferpower=0.7;
+        public static double Transferpower=0.9;
 
         public static double servo_up=0.24;//I'm not super used to using enum, lmk if variables like this should go here
         public static double servo_down=0.5;

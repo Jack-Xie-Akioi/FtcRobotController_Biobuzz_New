@@ -17,7 +17,6 @@ import org.firstinspires.ftc.teamcode.util.constants;
 @TeleOp(name = "Everything Test")
 @Configurable
 public class EverythingTest extends OpMode {
-    public static int m = 0;
     public static double Turret_Angle = 0;
     public static double TRANSFER_DELAY = 0.5; // seconds to wait after opening the stopper
 
@@ -55,7 +54,7 @@ public class EverythingTest extends OpMode {
         turret.periodic();
         turret.setTargetAngle(Turret_Angle);
 
-        if (gamepad1.left_trigger > 0.1) {
+        if (gamepad1.left_trigger > 0) {
             // SHOOT
             if (!shooting) {
                 shooting = true;
@@ -69,7 +68,7 @@ public class EverythingTest extends OpMode {
                 setIntake(constants.INTAKE_PRESETS.OFF); // wait for the stopper to open
             }
         }
-        else if (gamepad1.right_trigger > 0.1) {
+        else if (gamepad1.right_trigger > 0) {
             // INTAKE
             shooting = false;
             shooter.setStopper(true); // close stopper
@@ -78,7 +77,6 @@ public class EverythingTest extends OpMode {
         else {
             // NOTHING PRESSED
             shooting = false;
-            shooter.setStopper(true); // close stopper
             setIntake(constants.INTAKE_PRESETS.OFF);
         }
 
