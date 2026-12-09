@@ -21,15 +21,17 @@ public class Red_V1_Solo extends OpMode {
     private int pathState = 0;
     private final PoseFactory p = PoseFactory.degrees();
 
-    private final Pose scorePose1 = p.of(34.86963090246775, 8.52971223650836, 0);
-    private final Pose pickupPose1 = p.of(9.484975902772927, 8.52971223650836, 0);
-    private final Pose scorePose2 = p.of(30.722072072072073, 119.62167792792793, 0);
-    private final Pose pickupPose2 = p.of(46.927184466019426, 132.3349514563107, 0);
-    private final Pose pickupPose3 = p.of(8.907766990291266, 47.450485436893196, 0);
-    private final Pose park = p.of(10.166019417475725, 97.04083737864076, 0);
+    private final Pose scorePose1 = p.of(36.13982838900276, 7.513554247280345, 180);
+    private final Pose pickupPose1 = p.of(10.501133892000933, 7.108315819325161, 180);
+    private final Pose scorePose2 = p.of(30.722072072072073, 119.62167792792793, 90);
+    private final Pose pickupPose2 = p.of(46.927184466019426, 129.28647748862667, 90);
+    private final Pose scorePose3 = p.of(27.52573103530004, 21.750763973621655, 90);
+    private final Pose pickupPose3 = p.of(11.194122466054282, 46.94240644227919, 180);
+    private final Pose scorePose4 = p.of(27.52573103530004, 21.750763973621655, 104);
+    private final Pose park = p.of(10.166019417475725, 91.19792894057971, 104);
     private final Pose controlPoint1 = p.of(24.348198198198197, 34.46672297297298, 0);
     private final Pose controlPoint2 = p.of(46.5242718446602, 118.12427184466023, 0);
-    private final Pose controlPoint3 = p.of(22.172063325461377, 50.36369281903263, 0);
+    private final Pose controlPoint3 = p.of(21.080048063548144, 41.08221946853805, 0);
 
     private Path pollenPickup() {
         return line(scorePose1, pickupPose1).linear(scorePose1, pickupPose1);
