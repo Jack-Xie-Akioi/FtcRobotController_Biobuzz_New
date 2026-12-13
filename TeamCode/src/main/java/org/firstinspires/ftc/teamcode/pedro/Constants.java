@@ -43,6 +43,7 @@ public class Constants {
         c.globalDistanceUnit.set(DistanceUnit.INCH);
         c.offsetUnits.set(DistanceUnit.INCH);
     });
+
     public static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {
                 Controller primaryTranslationalForward = Controller.proportional(0.2255048061923159);
@@ -68,4 +69,5 @@ public class Constants {
                 c.naturalStrafeDeceleration.set(96.79939214668141);
             }
     );
+    
 }
