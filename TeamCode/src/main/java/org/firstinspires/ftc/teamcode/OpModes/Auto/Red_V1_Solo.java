@@ -9,6 +9,8 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
+
 import static com.pedropathing.api.Paths.*;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -21,12 +23,12 @@ public class Red_V1_Solo extends OpMode {
     private int pathState = 0;
     private final PoseFactory p = PoseFactory.degrees();
 
-    private final Pose scorePose1 = p.of(36.13982838900276, 7.513554247280345, 180);
+    private final Pose startpose = p.of(38.17214436745878, 7.513554247280345, 180);
     private final Pose pickupPose1 = p.of(10.501133892000933, 7.108315819325161, 180);
     private final Pose scorePose2 = p.of(30.722072072072073, 119.62167792792793, 90);
-    private final Pose pickupPose2 = p.of(46.927184466019426, 129.28647748862667, 90);
+    private final Pose flower1 = p.of(46.927184466019426, 128.28647748862667, 90);
     private final Pose scorePose3 = p.of(27.52573103530004, 21.750763973621655, 90);
-    private final Pose pickupPose3 = p.of(11.194122466054282, 46.94240644227919, 180);
+    private final Pose flower2 = p.of(14.496635931045306, 46.94240644227919, 180);
     private final Pose scorePose4 = p.of(27.52573103530004, 21.750763973621655, 104);
     private final Pose park = p.of(10.166019417475725, 91.19792894057971, 104);
     private final Pose controlPoint1 = p.of(24.348198198198197, 34.46672297297298, 0);
@@ -34,7 +36,7 @@ public class Red_V1_Solo extends OpMode {
     private final Pose controlPoint3 = p.of(21.080048063548144, 41.08221946853805, 0);
 
     private Path pollenPickup() {
-        return line(scorePose1, pickupPose1).linear(scorePose1, pickupPose1);
+        return line(startpose, pickupPose1).linear(startpose, pickupPose1);
     }
 
     private Path shoot1() {
@@ -43,33 +45,33 @@ public class Red_V1_Solo extends OpMode {
     }
 
     private Path flower1() {
-        return curve(scorePose2, controlPoint2, pickupPose2).linear(scorePose2
-                , pickupPose2);
+        return curve(scorePose2, controlPoint2, flower1).linear(scorePose2
+                , flower1);
     }
 
     private Path tip2() {
-        return curve(pickupPose2, controlPoint2, scorePose2).linear(pickupPose2
+        return curve(flower1, controlPoint2, scorePose2).linear(flower1
                 , scorePose2);
     }
 
     private Path shoot2() {
-        return line(scorePose2, scorePose1).linear(scorePose2, scorePose1);
+        return line(scorePose2, scorePose4).linear(scorePose2, scorePose4);
     }
 
     private Path flower2() {
-        return curve(scorePose1, controlPoint3, pickupPose3).linear(scorePose1
-                , pickupPose3);
+        return curve(scorePose4, controlPoint3, flower2).linear(scorePose4
+                , flower2);
     }
 
     private Path tip3() {
-        return curve(pickupPose3, controlPoint3, scorePose1).linear(pickupPose3
-                , scorePose1);
+        return curve(flower2, controlPoint3, scorePose4).linear(flower2
+                , scorePose4);
     }
 
     private Path park() {
-        return line(scorePose1, park).linear(scorePose1, park);
+        return line(scorePose4, park).linear(scorePose4, park);
     }
-
+    private ElapsedTime timer = new ElapsedTime();
     public void autoPathUpdate() {
         switch (pathState) {
             case 0:
@@ -80,45 +82,70 @@ public class Red_V1_Solo extends OpMode {
             case 1:
                 if (!follower.isBusy()) {
                     follower.follow(shoot1());
-                    setPathState(2);
+                    //setPathState(2);
                 }
-                break;
+                if (timer.seconds() >= 2.0){
+                    setPathState(2);
+                    break;
+                }
+
             case 2:
                 if (!follower.isBusy()) {
                     follower.follow(flower1());
-                    setPathState(3);
+                    //setPathState(3);
                 }
-                break;
+                if (timer.seconds() >= 4.0) {
+                    setPathState(3);
+                    break;
+                }
+
             case 3:
                 if (!follower.isBusy()) {
                     follower.follow(tip2());
-                    setPathState(4);
+                    //setPathState(4);
                 }
-                break;
+                if (timer.seconds() >= 2.0) {
+                    setPathState(4);
+                    break;
+                }
+
             case 4:
                 if (!follower.isBusy()) {
                     follower.follow(shoot2());
-                    setPathState(5);
+                    //setPathState(5);
                 }
-                break;
+                if (timer.seconds() >= 2.0) {
+                    setPathState(5);
+                    break;
+                }
+
             case 5:
                 if (!follower.isBusy()) {
                     follower.follow(flower2());
-                    setPathState(6);
+                    //setPathState(6);
                 }
-                break;
+                if (timer.seconds() >= 4.0) {
+                    setPathState(6);
+                    break;
+                }
+
             case 6:
                 if (!follower.isBusy()) {
                     follower.follow(tip3());
-                    setPathState(7);
+                    //setPathState(7);
                 }
-                break;
+                if (timer.seconds() >= 2.0) {
+                    setPathState(7);
+                    break;
+                }
+
             case 7:
                 if (!follower.isBusy()) {
                     follower.follow(park());
                     setPathState(8);
+                    break;
                 }
-                break;
+
             case 8:
                 if (!follower.isBusy()) {
                     setPathState(-1);
@@ -138,7 +165,7 @@ public class Red_V1_Solo extends OpMode {
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
-        follower.setPose(scorePose1);
+        follower.setPose(startpose);
         follower.update();
     }
 
