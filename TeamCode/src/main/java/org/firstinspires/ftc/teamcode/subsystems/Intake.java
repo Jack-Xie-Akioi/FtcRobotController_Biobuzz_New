@@ -109,18 +109,37 @@ public class Intake {
         switch (state) {
             case ON:
                 intakeState = "ON";
-                setPower(constants.intake.Intakepower);
-                if (transferFull) transfer.setPower(0); // don't push on full transfer
-                if (frontFull) front.setPower(0);       // don't push on full front
+                if (transferFull) {
+                    transfer.setPower(0); // don't push on full transfer
+                }
+                else {
+                    transfer.setPower(constants.intake.Intakepower);
+                }
+                if (frontFull) {
+                    front.setPower(0);       // don't push on full front
+                }
+                else{
+                    front.setPower(constants.intake.Intakepower);
+                }
                 servoL.setPosition(constants.intake.servo_down-constants.intake.servo_offset);
                 servoR.setPosition(constants.intake.servo_down);
                 break;
             case TRANSFER:
                 intakeState = "TRANSFER";
                 resetTransfer();
-                setPower(constants.intake.Transferpower);
-                if (transferFull) transfer.setPower(0); // don't push on full transfer
-                if (frontFull) front.setPower(0);       // don't push on full front
+
+                if (transferFull) {
+                    transfer.setPower(0); // don't push on full transfer
+                }
+                else{
+                    transfer.setPower(constants.intake.Transfer_Back_power);
+                }
+                if (frontFull) {
+                    front.setPower(0);       // don't push on full front
+                }
+                else{
+                    front.setPower(constants.intake.Transfer_Front_power);
+                }
                 servoL.setPosition(constants.intake.servo_up-constants.intake.servo_offset);
                 servoR.setPosition(constants.intake.servo_up);
                 break;
