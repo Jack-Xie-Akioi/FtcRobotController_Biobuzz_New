@@ -20,6 +20,7 @@ import org.firstinspires.ftc.teamcode.util.constants;
 // Sticks        = drive (holds position when you let go)
 // Right trigger = intake (stops by itself when all 4 balls are loaded)
 // Left trigger  = transfer (shoot)
+// Right bumper  = spit balls out
 // Stopper opens by itself when all 4 balls are loaded
 // Flywheel runs the whole match at SHOOTER_RPM
 @TeleOp(name = "Eric's Training Session")
@@ -94,6 +95,11 @@ public class DriveTest extends OpMode {
         if (gamepad1.left_trigger > 0) {
             // SHOOT (stopper is already open because the intake is full)
             setIntake(constants.INTAKE_PRESETS.TRANSFER); // also clears the full flags
+        }
+        else if (gamepad1.right_bumper) {
+            // SPIT OUT (reverse everything, also clears the full flags)
+            shooter.setStopper(true);
+            setIntake(constants.INTAKE_PRESETS.OUT);
         }
         else if (!intake.isFull() && gamepad1.right_trigger > 0) {
             // INTAKE
