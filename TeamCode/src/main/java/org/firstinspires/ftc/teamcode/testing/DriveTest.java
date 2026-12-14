@@ -98,7 +98,6 @@ public class DriveTest extends OpMode {
         }
         else if (gamepad1.right_bumper) {
             // SPIT OUT (reverse everything, also clears the full flags)
-            shooter.setStopper(true);
             setIntake(constants.INTAKE_PRESETS.OUT);
         }
         else if (!intake.isFull() && gamepad1.right_trigger > 0) {
