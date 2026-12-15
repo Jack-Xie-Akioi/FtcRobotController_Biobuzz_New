@@ -31,7 +31,6 @@ public class OptimizedBallAuto extends OpMode {
 
     private Pose[] getDetectedBallFieldPoses;
 
-
     @Override
     public void init() {
 
