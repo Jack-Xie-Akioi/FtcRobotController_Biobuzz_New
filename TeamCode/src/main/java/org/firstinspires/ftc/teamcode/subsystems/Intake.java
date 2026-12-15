@@ -27,11 +27,8 @@ public class Intake {
     private final ElapsedTime runTimer  = new ElapsedTime(); // how long transfer has been running
     private final ElapsedTime highTimer = new ElapsedTime(); // how long transfer current has been high
 
-    // ---- Front stall detection ----
+    // ---- Front motor (no auto stop, it runs as long as you hold the button) ----
     private DcMotorEx front;                          // which motor is the front (set in init)
-    private boolean frontFull = false;
-    private final ElapsedTime frontRunTimer  = new ElapsedTime(); // how long front has been running
-    private final ElapsedTime frontHighTimer = new ElapsedTime(); // how long front current has been high
 
     public Intake(){
 
@@ -58,10 +55,6 @@ public class Intake {
     // Call this every loop in your OpMode
     public void update() {
         updateTransfer();
-        updateFront();
-        if(transferFull&&frontFull){
-            setIntake(constants.INTAKE_PRESETS.OFF);
-        }
     }
 
     private void updateTransfer() {
@@ -82,29 +75,6 @@ public class Intake {
         }
     }
 
-    private void updateFront() {
-        // only check while intaking and not already full
-        if (!"ON".equals(intakeState) || frontFull) {
-            frontRunTimer.reset();
-            frontHighTimer.reset();
-            return;
-        }
-
-        // front can only be full after the transfer is full (balls back up into the front)
-        if (!transferFull) {
-            frontHighTimer.reset();
-            return;
-        }
-
-        if (getFrontAmps() < constants.intake.FRONT_STALL_AMPS) frontHighTimer.reset();
-
-        if (frontRunTimer.seconds() > constants.intake.FRONT_STALL_START_IGNORE
-                && frontHighTimer.seconds() > constants.intake.FRONT_STALL_CONFIRM_TIME) {
-            frontFull = true;
-            front.setPower(0);
-        }
-    }
-
     public void setIntake(constants.INTAKE_PRESETS state) {
         switch (state) {
             case ON:
@@ -115,12 +85,7 @@ public class Intake {
                 else {
                     transfer.setPower(constants.intake.Intakepower);
                 }
-                if (frontFull) {
-                    front.setPower(0);       // don't push on full front
-                }
-                else{
-                    front.setPower(constants.intake.Intakepower);
-                }
+                front.setPower(constants.intake.Intakepower);
                 servoL.setPosition(constants.intake.servo_down-constants.intake.servo_offset);
                 servoR.setPosition(constants.intake.servo_down);
                 break;
@@ -134,12 +99,7 @@ public class Intake {
                 else{
                     transfer.setPower(constants.intake.Transfer_Back_power);
                 }
-                if (frontFull) {
-                    front.setPower(0);       // don't push on full front
-                }
-                else{
-                    front.setPower(constants.intake.Transfer_Front_power);
-                }
+                front.setPower(constants.intake.Transfer_Front_power);
                 servoL.setPosition(constants.intake.servo_up-constants.intake.servo_offset);
                 servoR.setPosition(constants.intake.servo_up);
                 break;
@@ -152,7 +112,6 @@ public class Intake {
             case OUT:
                 intakeState= "OUT";
                 transferFull = false; // spitting balls out, so it's no longer full
-                frontFull = false;
                 setPower(-1);
                 servoL.setPosition(constants.intake.servo_up-constants.intake.servo_offset);
                 servoR.setPosition(constants.intake.servo_up);
@@ -175,10 +134,9 @@ public class Intake {
         return transferFull;
     }
 
-    // Call this after shooting so both stages can run again
+    // Call this after shooting so the transfer can run again
     public void resetTransfer() {
         transferFull = false;
-        frontFull = false;
     }
 
     public double getTransferAmps() {
@@ -186,17 +144,8 @@ public class Intake {
     }
 
     // ---- Front helpers ----
-    public boolean isFrontFull() {
-        return frontFull;
-    }
-
     public double getFrontAmps() {
         return front.getCurrent(CurrentUnit.AMPS);
-    }
-
-    // true when all 4 balls are loaded
-    public boolean isFull() {
-        return transferFull && frontFull;
     }
 
 }
