@@ -9,6 +9,7 @@ import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
@@ -18,10 +19,9 @@ import org.firstinspires.ftc.teamcode.util.constants;
 
 // Full TeleOp: drive + auto aim + intake + shooter
 // Sticks        = drive (holds position when you let go)
-// Right trigger = intake (stops by itself when all 4 balls are loaded)
-// Left trigger  = transfer (shoot)
+// Right trigger = intake (transfer stops by itself when full, front keeps running)
+// Left trigger  = open stopper, wait STOPPER_DELAY, then transfer (shoot)
 // Right bumper  = spit balls out
-// Stopper opens by itself when all 4 balls are loaded
 // Flywheel runs the whole match at SHOOTER_RPM
 @TeleOp(name = "Eric's Training Session")
 @Configurable
@@ -34,6 +34,7 @@ public class DriveTest extends OpMode {
     public static double Start_Y = 141.5/2;
     public static double Start_Heading = 0;
 
+    public static double STOPPER_DELAY = 0.5; // seconds the stopper is open before the transfer starts
     public static double SHOOTER_RPM = 2000; // flywheel speed (same units as constants.shooter.TARGET_RPM)
 
     private final PoseFactory p = PoseFactory.degrees();
@@ -46,6 +47,9 @@ public class DriveTest extends OpMode {
     private Turret turret;
 
     private constants.INTAKE_PRESETS lastIntakeState = null;
+
+    private ElapsedTime stopperTimer = new ElapsedTime();
+    private boolean shooting = false;
 
     @Override
     public void init() {
@@ -93,29 +97,37 @@ public class DriveTest extends OpMode {
 
         // ---------- INTAKE ----------
         if (gamepad1.left_trigger > 0) {
-            // SHOOT (stopper is already open because the intake is full)
-            setIntake(constants.INTAKE_PRESETS.TRANSFER); // also clears the full flags
+            // SHOOT: open the stopper first, wait, then transfer
+            if (!shooting) {
+                shooting = true;
+                stopperTimer.reset(); // start the timer when the trigger is first pressed
+            }
+            shooter.setStopper(false); // open stopper
+
+            if (stopperTimer.seconds() > STOPPER_DELAY) {
+                setIntake(constants.INTAKE_PRESETS.TRANSFER); // also clears the full flag
+            } else {
+                setIntake(constants.INTAKE_PRESETS.OFF); // wait for the stopper to open
+            }
         }
         else if (gamepad1.right_bumper) {
-            // SPIT OUT (reverse everything, also clears the full flags)
+            // SPIT OUT (reverse everything, also clears the full flag)
+            shooting = false;
             setIntake(constants.INTAKE_PRESETS.OUT);
         }
-        else if (!intake.isFull() && gamepad1.right_trigger > 0) {
+        else if (gamepad1.right_trigger > 0) {
             // INTAKE
-            shooter.setStopper(true);
+            shooting = false;
+            shooter.setStopper(true); // close stopper
             setIntake(constants.INTAKE_PRESETS.ON);
         }
         else {
             // NOTHING PRESSED
+            shooting = false;
             setIntake(constants.INTAKE_PRESETS.OFF);
         }
 
-        intake.update(); // stops the intake by itself when full
-
-        // Stopper: open when all 4 balls are loaded, or while shooting
-        if (intake.isFull() || gamepad1.left_trigger > 0) {
-            shooter.setStopper(false); // open
-        }
+        intake.update(); // stops the transfer by itself when it is full
 
         // ---------- TELEMETRY ----------
         panelsTelemetry.debug("Robot X", pose.x());
@@ -129,9 +141,8 @@ public class DriveTest extends OpMode {
         panelsTelemetry.debug("Actual RPM", shooter.getRPM());
 
         panelsTelemetry.debug("Intake State", intake.getIntakeState());
-        panelsTelemetry.debug("All 4 loaded (stopper open)", intake.isFull());
+        panelsTelemetry.debug("Shooting", shooting);
         panelsTelemetry.debug("Transfer Full", intake.isTransferFull());
-        panelsTelemetry.debug("Front Full", intake.isFrontFull());
         panelsTelemetry.update(telemetry);
     }
 

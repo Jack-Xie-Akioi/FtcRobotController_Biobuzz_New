@@ -5,6 +5,7 @@ import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
@@ -12,12 +13,12 @@ import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.constants;
 
 // Right trigger = intake
-// Left trigger  = transfer (shoot)
-// Stopper opens by itself when all 4 balls are loaded
+// Left trigger  = open stopper, wait STOPPER_DELAY, then transfer (shoot)
 @TeleOp(name = "Everything Test")
 @Configurable
 public class EverythingTest extends OpMode {
     public static double Turret_Angle = 0;
+    public static double STOPPER_DELAY = 0.5; // seconds the stopper is open before the transfer starts
 
     private TelemetryManager panelsTelemetry;
 
@@ -26,6 +27,9 @@ public class EverythingTest extends OpMode {
     private Turret turret;
 
     private constants.INTAKE_PRESETS lastIntakeState = null;
+
+    private ElapsedTime stopperTimer = new ElapsedTime();
+    private boolean shooting = false;
 
     public void init() {
         panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
@@ -54,34 +58,40 @@ public class EverythingTest extends OpMode {
         turret.setTargetAngle(Turret_Angle);
 
         if (gamepad1.left_trigger > 0) {
-            // SHOOT (stopper is already open because the intake is full)
-            setIntake(constants.INTAKE_PRESETS.TRANSFER); // also clears the full flags
+            // SHOOT: open the stopper first, wait, then transfer
+            if (!shooting) {
+                shooting = true;
+                stopperTimer.reset(); // start the timer when the trigger is first pressed
+            }
+            shooter.setStopper(false); // open stopper
+
+            if (stopperTimer.seconds() > STOPPER_DELAY) {
+                setIntake(constants.INTAKE_PRESETS.TRANSFER); // also clears the full flag
+            } else {
+                setIntake(constants.INTAKE_PRESETS.OFF); // wait for the stopper to open
+            }
         }
-        else if (!intake.isFull() && gamepad1.right_trigger > 0) {
+        else if (gamepad1.right_trigger > 0) {
             // INTAKE
-            shooter.setStopper(true);
+            shooting = false;
+            shooter.setStopper(true); // close stopper
             setIntake(constants.INTAKE_PRESETS.ON);
         }
         else {
             // NOTHING PRESSED
+            shooting = false;
             setIntake(constants.INTAKE_PRESETS.OFF);
         }
 
-        intake.update(); // stops the intake by itself when full
-
-        // Stopper: open when all 4 balls are loaded, or while shooting. Closed otherwise.
-        if (intake.isFull() || gamepad1.left_trigger > 0) {
-            shooter.setStopper(false); // open
-        }
+        intake.update(); // stops the transfer by itself when it is full
 
         panelsTelemetry.debug("Target RPM", constants.shooter.TARGET_RPM);
         panelsTelemetry.debug("Acutual RPM", shooter.getRPM());
         panelsTelemetry.debug("Caculated Power", shooter.calculate());
         panelsTelemetry.debug("Intake State", intake.getIntakeState());
-        panelsTelemetry.debug("All 4 loaded (stopper open)", intake.isFull());
+        panelsTelemetry.debug("Shooting", shooting);
         panelsTelemetry.debug("Transfer Full", intake.isTransferFull());
-        panelsTelemetry.debug("Front Full", intake.isFrontFull());
-        // Debug: while shooting, Transfer Full and Front Full should both be false
+        // Debug: while shooting, Transfer Full should be false
 
         panelsTelemetry.addData("Target", constants.shooter.TARGET_RPM);
         panelsTelemetry.addData("Actual", shooter.getRPM());
