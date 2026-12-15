@@ -30,6 +30,10 @@ public class Turret {
     public static double SERVO_MIN = 0;
     public static double SERVO_ZERO = 0.5;
 
+    // Which way the turret points at SERVO_ZERO, in degrees from the robot's FRONT.
+    // 0 = turret faces the front of the robot, 180 = turret faces the back.
+    public static double TURRET_ZERO_FACING = 180;
+
     private double target;//angle in degrees
     private int lastPos;
     private double pos;//servo pos value
@@ -155,7 +159,11 @@ public class Turret {
         double fieldAngle = Math.toDegrees(Math.atan2(dy, dx));
         double robotAngle = fieldAngle - Math.toDegrees(robot.heading()); // pose heading is radians
 
-        setTargetAngle(DIRECTION * normalizeAngle(robotAngle));
+        // robotAngle is measured from the robot's FRONT, but the turret's 0 points
+        // TURRET_ZERO_FACING degrees away, so subtract it to get the turret's own angle
+        double turretAngle = robotAngle - TURRET_ZERO_FACING;
+
+        setTargetAngle(DIRECTION * normalizeAngle(turretAngle));
     }
 
     public double getTargetAngle() {
