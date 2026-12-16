@@ -22,7 +22,7 @@ import org.firstinspires.ftc.teamcode.util.constants;
 // Right trigger = intake (transfer stops by itself when full, front keeps running)
 // Left trigger  = open stopper, wait constants.shooter.STOPPER_DELAY, then transfer (shoot)
 // Right bumper  = spit balls out
-// Flywheel runs the whole match at SHOOTER_RPM
+// Flywheel runs the whole match at constants.shooter.TARGET_RPM (same variable as Everything Test)
 @TeleOp(name = "Eric's Training Session")
 @Configurable
 public class DriveTest extends OpMode {
@@ -132,8 +132,11 @@ public class DriveTest extends OpMode {
         panelsTelemetry.debug("Aiming upper goal", turret.isAimingUpper());
         panelsTelemetry.debug("Turret target angle", turret.getTargetAngle());
 
-        panelsTelemetry.debug("Target RPM", constants.shooter.TARGET_RPM);
-        panelsTelemetry.debug("Actual RPM", shooter.getRPM());
+        // addData (not debug) so these also show up on the Panels GRAPH, same as Everything Test
+        panelsTelemetry.addData("Target", constants.shooter.TARGET_RPM);
+        panelsTelemetry.addData("Actual", shooter.getRPM());
+        panelsTelemetry.addData("Error", constants.shooter.TARGET_RPM - shooter.getRPM());
+        panelsTelemetry.addData("Shooter Power", shooter.getPower());
 
         panelsTelemetry.debug("Intake State", intake.getIntakeState());
         panelsTelemetry.debug("Shooting", shooting);

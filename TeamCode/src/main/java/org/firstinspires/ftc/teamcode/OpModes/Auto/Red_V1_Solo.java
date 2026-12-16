@@ -34,6 +34,7 @@ public class Red_V1_Solo extends OpMode {
     public static constants.ALLIANCE Alliance = constants.ALLIANCE.RED;
     private final PoseFactory p = PoseFactory.degrees();
     private ElapsedTime timer = new ElapsedTime();
+    private boolean waitTime = false;
 
     private final Pose startpose = p.of(38.17214436745878, 7.513554247280345, 180);
     private final Pose pickupPose1 = p.of(10.501133892000933, 7.108315819325161, 180);
@@ -96,7 +97,6 @@ public class Red_V1_Solo extends OpMode {
                 if (timer.seconds() >= 2.0) {
                     intake.setIntake(constants.INTAKE_PRESETS.ON);
                     follower.follow(pollenPickup());
-                    timer.reset();
                     setPathState(2);
                     break;
                 }
@@ -104,22 +104,25 @@ public class Red_V1_Solo extends OpMode {
             case 2:
                 if (!follower.isBusy()) {
                     intake.setIntake(constants.INTAKE_PRESETS.OFF);
-                    follower.follow(shoot1());
                     shooter.setStopper(true);
+                    follower.follow(shoot1());
                     setPathState(3);
                     break;
                 }
 
             case 3:
                 if (!follower.isBusy()) {
-                    shooter.setStopper(false);
-                    intake.setIntake(constants.INTAKE_PRESETS.TRANSFER);
-
+                    if (!waitTime) {
+                        shooter.setStopper(false);
+                        intake.setIntake(constants.INTAKE_PRESETS.TRANSFER);
+                        timer.reset();
+                        waitTime = true;
+                    }
                     if (timer.seconds() >= 2.0) {
                         shooter.setStopper(true);
                         intake.setIntake(constants.INTAKE_PRESETS.OFF);
                         follower.follow(flower1());
-                        timer.reset();
+                        waitTime = false;
                         setPathState(4);
                         break;
                     }
@@ -127,13 +130,17 @@ public class Red_V1_Solo extends OpMode {
 
             case 4:
                 if (!follower.isBusy()) {
-                    shooter.setStopper(false);
-                    intake.setIntake(constants.INTAKE_PRESETS.ON);
+                    if (!waitTime) {
+                        shooter.setStopper(false);
+                        intake.setIntake(constants.INTAKE_PRESETS.ON);
+                        timer.reset();
+                        waitTime = true;
+                    }
                     if (timer.seconds() >= 4.0) {
                         shooter.setStopper(true);
                         intake.setIntake(constants.INTAKE_PRESETS.OFF);
                         follower.follow(tip2());
-                        timer.reset();
+                        waitTime = false;
                         setPathState(5);
                         break;
                     }
@@ -141,13 +148,17 @@ public class Red_V1_Solo extends OpMode {
 
             case 5:
                 if (!follower.isBusy()) {
-                    shooter.setStopper(false);
-                    intake.setIntake(constants.INTAKE_PRESETS.TRANSFER);
+                    if (!waitTime) {
+                        shooter.setStopper(false);
+                        intake.setIntake(constants.INTAKE_PRESETS.TRANSFER);
+                        timer.reset();
+                        waitTime = true;
+                    }
                     if (timer.seconds() >= 2.0) {
                         intake.setIntake(constants.INTAKE_PRESETS.OFF);
                         shooter.setStopper(true);
                         follower.follow(shoot2());
-                        timer.reset();
+                        waitTime = false;
                         setPathState(6);
                         break;
                     }
@@ -155,13 +166,17 @@ public class Red_V1_Solo extends OpMode {
 
             case 6:
                 if (!follower.isBusy()) {
-                    shooter.setStopper(false);
-                    intake.setIntake(constants.INTAKE_PRESETS.TRANSFER);
+                    if (!waitTime) {
+                        shooter.setStopper(false);
+                        intake.setIntake(constants.INTAKE_PRESETS.TRANSFER);
+                        timer.reset();
+                        waitTime = true;
+                    }
                     if (timer.seconds() >= 2.0) {
                         intake.setIntake(constants.INTAKE_PRESETS.OFF);
                         shooter.setStopper(true);
                         follower.follow(flower2());
-                        timer.reset();
+                        waitTime = false;
                         setPathState(7);
                         break;
                     }
@@ -169,13 +184,17 @@ public class Red_V1_Solo extends OpMode {
 
             case 7:
                 if (!follower.isBusy()) {
-                    shooter.setStopper(false);
-                    intake.setIntake(constants.INTAKE_PRESETS.ON);
+                    if (!waitTime) {
+                        shooter.setStopper(false);
+                        intake.setIntake(constants.INTAKE_PRESETS.ON);
+                        timer.reset();
+                        waitTime = true;
+                    }
                     if (timer.seconds() >= 4.0) {
                         intake.setIntake(constants.INTAKE_PRESETS.OFF);
                         shooter.setStopper(true);
                         follower.follow(tip3());
-                        timer.reset();
+                        waitTime = false;
                         setPathState(8);
                         break;
                     }
@@ -183,13 +202,17 @@ public class Red_V1_Solo extends OpMode {
 
             case 8:
                 if (!follower.isBusy()) {
-                    shooter.setStopper(false);
-                    intake.setIntake(constants.INTAKE_PRESETS.TRANSFER);
+                    if (!waitTime) {
+                        shooter.setStopper(false);
+                        intake.setIntake(constants.INTAKE_PRESETS.TRANSFER);
+                        timer.reset();
+                        waitTime = true;
+                    }
                     if (timer.seconds() >= 2.0) {
                         intake.setIntake(constants.INTAKE_PRESETS.OFF);
                         shooter.setStopper(true);
                         follower.follow(park());
-                        timer.reset();
+                        waitTime = false;
                         setPathState(9);
                         break;
                     }
