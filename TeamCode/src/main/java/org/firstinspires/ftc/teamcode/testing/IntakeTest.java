@@ -19,8 +19,8 @@ public class IntakeTest extends OpMode {
     }
     public void loop(){
         intake.setIntake(constants.INTAKE_PRESETS.ON);
-
-        //RIcky
+        intake.setIntake(constants.INTAKE_PRESETS.TRANSFER);
+        intake.setIntake(constants.INTAKE_PRESETS.OFF);
         
     }
 
