@@ -19,6 +19,8 @@ import org.firstinspires.ftc.teamcode.util.constants;
 public class EverythingTest extends OpMode {
     public static double Turret_Angle = 0;
 
+    public static boolean Flower_State = false;
+
     private TelemetryManager panelsTelemetry;
 
     private Intake intake;
@@ -53,9 +55,14 @@ public class EverythingTest extends OpMode {
 
         turret.periodic();
 
-
         turret.setTargetAngle(Turret_Angle);
 
+        if(Flower_State){
+            intake.setFlower(constants.FLOWER_PRESETS.UP);
+        }
+        else{
+            intake.setFlower(constants.FLOWER_PRESETS.DOWN);
+        }
 
         if (gamepad1.left_trigger > 0) {
             // SHOOT: open the stopper first, wait, then transfer

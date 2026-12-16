@@ -18,6 +18,7 @@ public class Intake {
 
     public Servo servoR;
     public Servo servoL;
+    public Servo servoFlower;
 
     private String intakeState;
 
@@ -48,8 +49,9 @@ public class Intake {
 
         servoR = map.get(Servo.class, "IntakeServoRight");
         servoL = map.get(Servo.class, "IntakeServoLeft");
-        servoR.setDirection(Servo.Direction.REVERSE);
+        servoFlower = map.get(Servo.class, "Flower");
 
+        servoR.setDirection(Servo.Direction.REVERSE);
     }
 
     // Call this every loop in your OpMode
@@ -74,6 +76,18 @@ public class Intake {
             transfer.setPower(0);
         }
     }
+
+    public void setFlower(constants.FLOWER_PRESETS state) {
+        switch (state) {
+            case UP:
+                Flower_Up();
+                break;
+            case DOWN:
+                Flower_Down();
+                break;
+        }
+    }
+
 
     public void setIntake(constants.INTAKE_PRESETS state) {
         switch (state) {
@@ -119,7 +133,6 @@ public class Intake {
         }
     }
 
-
     public void setPower(double power) {
         motorR.setPower(power);
         motorL.setPower(power);
@@ -147,5 +160,14 @@ public class Intake {
     public double getFrontAmps() {
         return front.getCurrent(CurrentUnit.AMPS);
     }
+
+    public void Flower_Up() {
+        servoFlower.setPosition(constants.intake.Flower_Up);
+    }
+
+    public void Flower_Down() {
+        servoFlower.setPosition(constants.intake.Flower_Down);
+    }
+
 
 }

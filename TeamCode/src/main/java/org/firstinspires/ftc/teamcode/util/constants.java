@@ -13,6 +13,9 @@ public class constants {
     //Intake Constants
     @Configurable
     public static class intake {
+        public static double Flower_Up =0.5;
+        public static double Flower_Down = 0;
+
         public static double Intakepower=1;
         public static double Transfer_Front_power=1;
         public static double Transfer_Back_power=1;
@@ -35,6 +38,10 @@ public class constants {
     public enum INTAKE_PRESETS {
         //figure out how to add NO and Yes States
         ON,OFF,OUT,TRANSFER;//work out how enum works
+    }
+
+    public enum FLOWER_PRESETS{
+        UP,DOWN;
     }
 
     @Configurable
