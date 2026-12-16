@@ -34,7 +34,7 @@ public class DriveTest extends OpMode {
     public static double Start_Y = 141.5/2;
     public static double Start_Heading = 0;
 
-    public static double STOPPER_DELAY = 0.5; // seconds the stopper is open before the transfer starts
+    public static double STOPPER_DELAY = 0.1; // seconds the stopper is open before the transfer starts
     public static double SHOOTER_RPM = 2000; // flywheel speed (same units as constants.shooter.TARGET_RPM)
 
     private final PoseFactory p = PoseFactory.degrees();
