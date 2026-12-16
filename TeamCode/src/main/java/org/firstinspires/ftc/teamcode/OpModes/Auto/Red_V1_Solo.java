@@ -36,16 +36,17 @@ public class Red_V1_Solo extends OpMode {
     private ElapsedTime timer = new ElapsedTime();
     private boolean waitTime = false;
 
-    private final Pose startpose = p.of(38.17214436745878, 7.513554247280345, 180);
-    private final Pose pickupPose1 = p.of(10.501133892000933, 7.108315819325161, 180);
-    private final Pose scorePose1 = p.of(30.722072072072073, 119.62167792792793, 90);
-    private final Pose flower1 = p.of(46.927184466019426, 128.28647748862667, 90);
-    private final Pose flower2 = p.of(14.496635931045306, 46.94240644227919, 180);
-    private final Pose scorePose2 = p.of(27.52573103530004, 21.750763973621655, 104);
+    private final Pose startpose = p.of(30.706878421813485, 6.1, 180);
+    private final Pose pickupPose1 = p.of(8.51517804964321, 6.1, 180);
+    private final Pose scorePose1 = p.of(26.038671778881643, 121.4066344734252, 90);
+    private final Pose flower1 = p.of(47.49365138256643, 127.41666538508859, 90);
+    private final Pose flower2 = p.of(14.815016618863805, 48.44121497447097, 180);
+    private final Pose scorePose2 = p.of(25.546944685808317, 18.675956425704356, 180);
     private final Pose park = p.of(11.182177406703733, 93.73832391364974, 104);
     private final Pose controlPoint1 = p.of(24.348198198198197, 34.46672297297298, 0);
     private final Pose controlPoint2 = p.of(46.5242718446602, 118.12427184466023, 0);
     private final Pose controlPoint3 = p.of(21.080048063548144, 41.08221946853805, 0);
+    private final Pose controlPoint4 = p.of(21.080048063548144, 41.08221946853805, 0);
 
     private Path pollenPickup() {
         return line(startpose, pickupPose1).linear(startpose, pickupPose1);
@@ -71,7 +72,7 @@ public class Red_V1_Solo extends OpMode {
     }
 
     private Path flower2() {
-        return curve(scorePose2, controlPoint3, flower2).linear(scorePose2
+        return curve(flower1, controlPoint3,controlPoint4, flower2).linear(scorePose2
                 , flower2);
     }
 
@@ -90,26 +91,25 @@ public class Red_V1_Solo extends OpMode {
                     timer.reset();
                     setPathState(1);
                 }
+                break;
             case 1:
                 if (timer.seconds() <= 2.0) {
                     intake.setIntake(constants.INTAKE_PRESETS.TRANSFER);
                 }
-                if (timer.seconds() >= 2.0) {
+                else {
                     intake.setIntake(constants.INTAKE_PRESETS.ON);
                     follower.follow(pollenPickup());
                     setPathState(2);
-                    break;
                 }
-
+                break;
             case 2:
                 if (!follower.isBusy()) {
                     intake.setIntake(constants.INTAKE_PRESETS.OFF);
                     shooter.setStopper(true);
                     follower.follow(shoot1());
                     setPathState(3);
-                    break;
                 }
-
+                break;
             case 3:
                 if (!follower.isBusy()) {
                     if (!waitTime) {
@@ -124,9 +124,9 @@ public class Red_V1_Solo extends OpMode {
                         follower.follow(flower1());
                         waitTime = false;
                         setPathState(4);
-                        break;
                     }
                 }
+                break;
 
             case 4:
                 if (!follower.isBusy()) {
@@ -142,9 +142,9 @@ public class Red_V1_Solo extends OpMode {
                         follower.follow(tip2());
                         waitTime = false;
                         setPathState(5);
-                        break;
                     }
                 }
+                break;
 
             case 5:
                 if (!follower.isBusy()) {
@@ -160,9 +160,9 @@ public class Red_V1_Solo extends OpMode {
                         follower.follow(shoot2());
                         waitTime = false;
                         setPathState(6);
-                        break;
                     }
                 }
+                break;
 
             case 6:
                 if (!follower.isBusy()) {
@@ -178,9 +178,9 @@ public class Red_V1_Solo extends OpMode {
                         follower.follow(flower2());
                         waitTime = false;
                         setPathState(7);
-                        break;
                     }
                 }
+                break;
 
             case 7:
                 if (!follower.isBusy()) {
@@ -196,9 +196,9 @@ public class Red_V1_Solo extends OpMode {
                         follower.follow(tip3());
                         waitTime = false;
                         setPathState(8);
-                        break;
                     }
                 }
+                break;
 
             case 8:
                 if (!follower.isBusy()) {
@@ -214,9 +214,9 @@ public class Red_V1_Solo extends OpMode {
                         follower.follow(park());
                         waitTime = false;
                         setPathState(9);
-                        break;
                     }
                 }
+                break;
 
             case 9:
                 if (!follower.isBusy()) {

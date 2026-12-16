@@ -45,12 +45,6 @@ public class AutoAimTest extends OpMode {
     @Override
     public void loop() {
         // drive (robot-centric) with auto hold, same as DriveTest
-        ManualDrive.driveOrHold(
-                follower,
-                -gamepad1.left_stick_y,
-                -gamepad1.left_stick_x,
-                -gamepad1.right_stick_x
-        );
         follower.update();
 
         // aim
