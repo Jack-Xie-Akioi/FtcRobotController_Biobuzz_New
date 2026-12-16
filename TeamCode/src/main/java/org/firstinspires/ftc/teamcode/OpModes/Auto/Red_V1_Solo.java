@@ -106,7 +106,6 @@ public class Red_V1_Solo extends OpMode {
                     intake.setIntake(constants.INTAKE_PRESETS.OFF);
                     follower.follow(shoot1());
                     shooter.setStopper(true);
-                    timer.reset();
                     setPathState(3);
                     break;
                 }
@@ -115,6 +114,7 @@ public class Red_V1_Solo extends OpMode {
                 if (!follower.isBusy()) {
                     shooter.setStopper(false);
                     intake.setIntake(constants.INTAKE_PRESETS.TRANSFER);
+
                     if (timer.seconds() >= 2.0) {
                         shooter.setStopper(true);
                         intake.setIntake(constants.INTAKE_PRESETS.OFF);
