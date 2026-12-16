@@ -95,7 +95,6 @@ public class Red_V1_Solo extends OpMode {
                 }
                 if (timer.seconds() >= 2.0) {
                     intake.setIntake(constants.INTAKE_PRESETS.ON);
-                    shooter.setStopper(true);
                     follower.follow(pollenPickup());
                     timer.reset();
                     setPathState(2);
@@ -104,8 +103,9 @@ public class Red_V1_Solo extends OpMode {
 
             case 2:
                 if (!follower.isBusy()) {
+                    intake.setIntake(constants.INTAKE_PRESETS.OFF);
                     follower.follow(shoot1());
-                    shooter.setStopper(false);
+                    shooter.setStopper(true);
                     timer.reset();
                     setPathState(3);
                     break;
@@ -113,6 +113,7 @@ public class Red_V1_Solo extends OpMode {
 
             case 3:
                 if (!follower.isBusy()) {
+                    shooter.setStopper(false);
                     intake.setIntake(constants.INTAKE_PRESETS.TRANSFER);
                     if (timer.seconds() >= 2.0) {
                         shooter.setStopper(true);
