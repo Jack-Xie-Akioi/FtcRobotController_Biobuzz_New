@@ -26,8 +26,8 @@ public class Turret {
     public static double SERVO_DELTA = 0.0;
 
     public static int DIRECTION = -1;//determiend by Axon Servo Behavior
-    public static double SERVO_MAX = 0.9;
-    public static double SERVO_MIN = 0.1;
+    public static double SERVO_MAX = 0.8;
+    public static double SERVO_MIN = 0.2;
     public static double SERVO_ZERO = 0.5;
 
     // Which way the turret points at SERVO_ZERO, in degrees from the robot's FRONT.
