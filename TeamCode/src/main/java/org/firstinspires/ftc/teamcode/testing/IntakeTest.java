@@ -14,8 +14,8 @@ import org.firstinspires.ftc.teamcode.util.constants;
 // Intake test, controlled from Panels (no gamepad)
 // Change Intake_State on Panels:
 //   ON       = close stopper, run intake
-//   TRANSFER = open stopper, wait STOPPER_DELAY, then transfer
-//   OUT      = open stopper, wait STOPPER_DELAY, then spit out
+//   TRANSFER = open stopper, wait constants.shooter.STOPPER_DELAY, then transfer
+//   OUT      = open stopper, wait constants.shooter.STOPPER_DELAY, then spit out
 //   OFF      = close stopper, everything off
 // The flywheel is NOT turned on. The Shooter is only used for the stopper servo.
 @TeleOp(name = "Intake Test")
@@ -23,7 +23,6 @@ import org.firstinspires.ftc.teamcode.util.constants;
 public class IntakeTest extends OpMode {
 
     public static constants.INTAKE_PRESETS Intake_State = constants.INTAKE_PRESETS.OFF; // change this on Panels
-    public static double STOPPER_DELAY = 0.1; // seconds the stopper is open before TRANSFER / OUT starts
 
     private TelemetryManager panelsTelemetry;
 
@@ -68,7 +67,7 @@ public class IntakeTest extends OpMode {
             case TRANSFER:
             case OUT:
                 shooter.setStopper(false); // open stopper first
-                if (stopperTimer.seconds() > STOPPER_DELAY) {
+                if (stopperTimer.seconds() > constants.shooter.STOPPER_DELAY) {
                     setIntake(Intake_State); // stopper is open now, run TRANSFER or OUT
                 } else {
                     setIntake(constants.INTAKE_PRESETS.OFF); // wait for the stopper to open

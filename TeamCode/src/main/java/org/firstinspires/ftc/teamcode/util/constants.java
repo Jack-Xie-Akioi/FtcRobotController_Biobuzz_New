@@ -63,6 +63,7 @@ public class constants {
         // Stopper servo
         public static double STOP = 0.6;            // TUNE: stopper blocking the ball
         public static double PASSTHROUGH = 0.45;     // TUNE: stopper open, ball can feed into the flywheel
+        public static double STOPPER_DELAY = 0.1;   // TUNE: seconds the stopper is open before the transfer starts
     }
 
     public enum HOOD {

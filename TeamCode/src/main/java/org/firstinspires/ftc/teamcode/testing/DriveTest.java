@@ -20,7 +20,7 @@ import org.firstinspires.ftc.teamcode.util.constants;
 // Full TeleOp: drive + auto aim + intake + shooter
 // Sticks        = drive (holds position when you let go)
 // Right trigger = intake (transfer stops by itself when full, front keeps running)
-// Left trigger  = open stopper, wait STOPPER_DELAY, then transfer (shoot)
+// Left trigger  = open stopper, wait constants.shooter.STOPPER_DELAY, then transfer (shoot)
 // Right bumper  = spit balls out
 // Flywheel runs the whole match at SHOOTER_RPM
 @TeleOp(name = "Eric's Training Session")
@@ -34,7 +34,6 @@ public class DriveTest extends OpMode {
     public static double Start_Y = 141.5/2;
     public static double Start_Heading = 0;
 
-    public static double STOPPER_DELAY = 0.1; // seconds the stopper is open before the transfer starts
     public static double SHOOTER_RPM = 2000; // flywheel speed (same units as constants.shooter.TARGET_RPM)
 
     private final PoseFactory p = PoseFactory.degrees();
@@ -104,7 +103,7 @@ public class DriveTest extends OpMode {
             }
             shooter.setStopper(false); // open stopper
 
-            if (stopperTimer.seconds() > STOPPER_DELAY) {
+            if (stopperTimer.seconds() > constants.shooter.STOPPER_DELAY) {
                 setIntake(constants.INTAKE_PRESETS.TRANSFER); // also clears the full flag
             } else {
                 setIntake(constants.INTAKE_PRESETS.OFF); // wait for the stopper to open
