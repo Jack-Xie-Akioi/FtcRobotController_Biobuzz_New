@@ -33,6 +33,7 @@ public class Red_V1_Solo extends OpMode {
     private boolean startPause = false;
     public static constants.ALLIANCE Alliance = constants.ALLIANCE.RED;
     private final PoseFactory p = PoseFactory.degrees();
+    private ElapsedTime timer = new ElapsedTime();
 
     private final Pose startpose = p.of(38.17214436745878, 7.513554247280345, 180);
     private final Pose pickupPose1 = p.of(10.501133892000933, 7.108315819325161, 180);
@@ -81,7 +82,6 @@ public class Red_V1_Solo extends OpMode {
     private Path park() {
         return line(scorePose2, park).linear(scorePose2, park);
     }
-    private ElapsedTime timer = new ElapsedTime();
     public void autoPathUpdate() {
         switch (pathState) {
             case 0:
@@ -93,13 +93,12 @@ public class Red_V1_Solo extends OpMode {
                 if (timer.seconds() <= 2.0) {
                     intake.setIntake(constants.INTAKE_PRESETS.TRANSFER);
                 }
-                if (timer.seconds() >= 2.0 && startPause) {
+                if (timer.seconds() >= 2.0) {
                     intake.setIntake(constants.INTAKE_PRESETS.ON);
                     shooter.setStopper(true);
-                    startPause = false;
                     follower.follow(pollenPickup());
-                    setPathState(2);
                     timer.reset();
+                    setPathState(2);
                     break;
                 }
 
@@ -107,6 +106,7 @@ public class Red_V1_Solo extends OpMode {
                 if (!follower.isBusy()) {
                     follower.follow(shoot1());
                     shooter.setStopper(false);
+                    timer.reset();
                     setPathState(3);
                     break;
                 }
@@ -132,8 +132,8 @@ public class Red_V1_Solo extends OpMode {
                         shooter.setStopper(true);
                         intake.setIntake(constants.INTAKE_PRESETS.OFF);
                         follower.follow(tip2());
-                        setPathState(5);
                         timer.reset();
+                        setPathState(5);
                         break;
                     }
                 }
@@ -146,8 +146,8 @@ public class Red_V1_Solo extends OpMode {
                         intake.setIntake(constants.INTAKE_PRESETS.OFF);
                         shooter.setStopper(true);
                         follower.follow(shoot2());
-                        setPathState(6);
                         timer.reset();
+                        setPathState(6);
                         break;
                     }
                 }
@@ -160,8 +160,8 @@ public class Red_V1_Solo extends OpMode {
                         intake.setIntake(constants.INTAKE_PRESETS.OFF);
                         shooter.setStopper(true);
                         follower.follow(flower2());
-                        setPathState(7);
                         timer.reset();
+                        setPathState(7);
                         break;
                     }
                 }
@@ -174,8 +174,8 @@ public class Red_V1_Solo extends OpMode {
                         intake.setIntake(constants.INTAKE_PRESETS.OFF);
                         shooter.setStopper(true);
                         follower.follow(tip3());
-                        setPathState(8);
                         timer.reset();
+                        setPathState(8);
                         break;
                     }
                 }
@@ -188,8 +188,8 @@ public class Red_V1_Solo extends OpMode {
                         intake.setIntake(constants.INTAKE_PRESETS.OFF);
                         shooter.setStopper(true);
                         follower.follow(park());
-                        setPathState(9);
                         timer.reset();
+                        setPathState(9);
                         break;
                     }
                 }
