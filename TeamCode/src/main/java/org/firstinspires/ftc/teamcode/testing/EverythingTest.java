@@ -57,6 +57,7 @@ public class EverythingTest extends OpMode {
 
         turret.setTargetAngle(Turret_Angle);
 
+
         if (gamepad1.left_trigger > 0) {
             // SHOOT: open the stopper first, wait, then transfer
             if (!shooting) {
