@@ -34,8 +34,6 @@ public class DriveTest extends OpMode {
     public static double Start_Y = 141.5/2;
     public static double Start_Heading = 0;
 
-    public static double SHOOTER_RPM = 2000; // flywheel speed (same units as constants.shooter.TARGET_RPM)
-
     private final PoseFactory p = PoseFactory.degrees();
 
     private TelemetryManager panelsTelemetry;
@@ -70,8 +68,8 @@ public class DriveTest extends OpMode {
     @Override
     public void start() {
         // Flywheel starts when you press PLAY and keeps running
-        shooter.setTargetRPM(SHOOTER_RPM);
         shooter.flywheelPreset(constants.FLYWHEEL.ON);
+        constants.shooter.TARGET_RPM=2000;
     }
 
     @Override
@@ -90,8 +88,6 @@ public class DriveTest extends OpMode {
         turret.aimAtGoal(pose, Alliance);
         turret.periodic();
 
-        // ---------- SHOOTER ----------
-        shooter.setTargetRPM(SHOOTER_RPM); // so changing SHOOTER_RPM on Panels works right away
         shooter.update();
 
         // ---------- INTAKE ----------
