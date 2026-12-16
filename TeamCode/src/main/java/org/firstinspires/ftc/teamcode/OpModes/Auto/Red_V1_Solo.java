@@ -45,8 +45,8 @@ public class Red_V1_Solo extends OpMode {
     private final Pose park = p.of(11.182177406703733, 93.73832391364974, 104);
     private final Pose controlPoint1 = p.of(24.348198198198197, 34.46672297297298, 0);
     private final Pose controlPoint2 = p.of(46.5242718446602, 118.12427184466023, 0);
-    private final Pose controlPoint3 = p.of(21.080048063548144, 41.08221946853805, 0);
-    private final Pose controlPoint4 = p.of(21.080048063548144, 41.08221946853805, 0);
+    private final Pose controlPoint3 = p.of(14.152603231597839, 114.9326750448833, 0);
+    private final Pose controlPoint4 = p.of(47.035008976660684, 50.104129263913826, 0);
 
     private Path pollenPickup() {
         return line(startpose, pickupPose1).linear(startpose, pickupPose1);
