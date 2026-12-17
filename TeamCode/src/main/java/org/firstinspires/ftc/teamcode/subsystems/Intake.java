@@ -49,7 +49,7 @@ public class Intake {
 
         servoR = map.get(Servo.class, "IntakeServoRight");
         servoL = map.get(Servo.class, "IntakeServoLeft");
-        servoFlower = map.get(Servo.class, "Flower");
+        servoFlower = map.get(Servo.class, "FlowerEater");
 
         servoR.setDirection(Servo.Direction.REVERSE);
     }
