@@ -122,7 +122,8 @@ public class DriveTest extends OpMode {
             setIntake(constants.INTAKE_PRESETS.OFF);
         }
 
-        intake.update(); // stops the transfer by itself when it is full
+        intake.update();
+        intake.Flower_Up();
 
         // ---------- TELEMETRY ----------
         panelsTelemetry.debug("Robot X", pose.x());

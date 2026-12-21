@@ -13,8 +13,8 @@ public class constants {
     //Intake Constants
     @Configurable
     public static class intake {
-        public static double Flower_Up =0.5;
-        public static double Flower_Down = 0;
+        public static double Flower_Up =0.35;
+        public static double Flower_Down = 0.7;
 
         public static double Intakepower=1;
         public static double Transfer_Front_power=1;

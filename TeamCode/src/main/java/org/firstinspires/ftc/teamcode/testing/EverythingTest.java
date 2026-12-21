@@ -51,6 +51,8 @@ public class EverythingTest extends OpMode {
     }
 
     public void loop() {
+
+
         shooter.update();
 
         turret.periodic();
