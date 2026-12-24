@@ -28,7 +28,9 @@ import org.firstinspires.ftc.teamcode.util.constants;
  *   4. Helpers         - arrived, waiting, changing step
  *   5. Poses and paths - where the robot drives
  *
- * To tune positions or wait times, go to JavaPose.
+ * To tune, change the numbers in section 0. X and Y are inches, HEADING is degrees.
+ * You can also change them live in Panels, then press INIT again.
+ * Panels does NOT save them, so copy the good numbers back into this file.
  */
 @Configurable
 @Autonomous(name = "Red 2.5 Tip Solo")
