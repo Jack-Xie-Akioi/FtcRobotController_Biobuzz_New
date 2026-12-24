@@ -21,17 +21,121 @@ import org.firstinspires.ftc.teamcode.util.constants;
 
 /**
  * How this file is organized:
+ *   0. Tuning numbers  - positions, wait times, shooter speed
  *   1. OpMode methods  - init, start, loop
  *   2. Auto steps      - the plan, in order
  *   3. Robot actions   - what the shooter and intake do
  *   4. Helpers         - arrived, waiting, changing step
  *   5. Poses and paths - where the robot drives
  *
- * To tune positions or wait times, go to RedAutoSettings.java.
+ * To tune positions or wait times, go to JavaPose.
  */
 @Configurable
 @Autonomous(name = "Red 2.5 Tip Solo")
 public class Red_V1_Solo extends OpMode {
+
+    // ================= 0. TUNING NUMBERS =================
+
+    // ----- Places the robot stops -----
+
+    @Configurable
+    public static class StartPose {
+        public static double X = 30.706878421813485;
+        public static double Y = 7.1;
+        public static double HEADING = 180;
+    }
+
+    @Configurable
+    public static class PollenPose {
+        public static double X = 8.51517804964321;
+        public static double Y = 7.1;
+        public static double HEADING = 180;
+    }
+
+    @Configurable
+    public static class UpperScorePose {
+        public static double X = 26.038671778881643;
+        public static double Y = 121.4066344734252;
+        public static double HEADING = 90;
+    }
+
+    @Configurable
+    public static class UpperFlowerPose {
+        public static double X = 46.5;
+        public static double Y = 126.5;
+        public static double HEADING = 90;
+    }
+
+    @Configurable
+    public static class LowerFlowerPose {
+        public static double X = 14.8;
+        public static double Y = 48.44121497447097;
+        public static double HEADING = 180;
+    }
+
+    @Configurable
+    public static class LowerScorePose {
+        public static double X = 25.546944685808317;
+        public static double Y = 18.675956425704356;
+        public static double HEADING = 180;
+    }
+
+    @Configurable
+    public static class ParkingPose {
+        public static double X = 11.182177406703733;
+        public static double Y = 93.73832391364974;
+        public static double HEADING = 104;
+    }
+
+    // ----- Curve points -----
+    // The robot does not stop here. These points only bend the path.
+
+    /** Bends the path from the pollen to the upper score spot. */
+    @Configurable
+    public static class CurveToUpperScore {
+        public static double X = 24.348198198198197;
+        public static double Y = 34.46672297297298;
+    }
+
+    /** Bends the path between the upper score spot and the upper flower. */
+    @Configurable
+    public static class CurveToUpperFlower {
+        public static double X = 46.5242718446602;
+        public static double Y = 118.12427184466023;
+    }
+
+    /** First bend from the upper flower to the lower flower. */
+    @Configurable
+    public static class CurveToLowerFlowerA {
+        public static double X = 14.152603231597839;
+        public static double Y = 114.9326750448833;
+    }
+
+    /** Second bend from the upper flower to the lower flower. */
+    @Configurable
+    public static class CurveToLowerFlowerB {
+        public static double X = 47.035008976660684;
+        public static double Y = 50.104129263913826;
+    }
+
+    // ----- Wait times (seconds) -----
+
+    @Configurable
+    public static class Times {
+        public static double SPIN_UP = 3.5;         // flywheel gets up to speed
+        public static double SHOOT_PRELOAD = 1.0;
+        public static double SHOOT = 2.0;
+        public static double COLLECT_FLOWER = 3.0;
+    }
+
+    // ----- Shooter -----
+
+    @Configurable
+    public static class Flywheel {
+        public static double TARGET_RPM = 2100;     // actually ticks/sec, same as constants.shooter
+    }
+
+    // ================= AUTO SETUP =================
 
     /** Every step of the auto, in the order it happens. */
     private enum Step {
@@ -103,7 +207,7 @@ public class Red_V1_Solo extends OpMode {
         timer.reset();
         shooter.setStopper(false);
         shooter.flywheelPreset(constants.FLYWHEEL.ON);
-        shooter.setTargetRPM(RedAutoSettings.flywheel.TARGET_RPM);
+        shooter.setTargetRPM(Flywheel.TARGET_RPM);
         updateTurret();
     }
 
@@ -153,7 +257,7 @@ public class Red_V1_Solo extends OpMode {
 
     /** Wait at the start for the flywheel to get up to speed. */
     private void spinUp() {
-        if (waited(RedAutoSettings.times.SPIN_UP)) {
+        if (waited(Times.SPIN_UP)) {
             timer.reset();
             goToStep(Step.SHOOT_PRELOAD);
         }
@@ -161,7 +265,7 @@ public class Red_V1_Solo extends OpMode {
 
     /** Shoot the balls we started with, then drive to the pollen with the intake on. */
     private void shootPreload() {
-        if (timer.seconds() <= RedAutoSettings.times.SHOOT_PRELOAD) {
+        if (timer.seconds() <= Times.SHOOT_PRELOAD) {
             intake.setIntake(constants.INTAKE_PRESETS.TRANSFER);
         } else {
             intake.setIntake(constants.INTAKE_PRESETS.ON);
@@ -185,7 +289,7 @@ public class Red_V1_Solo extends OpMode {
             if (!actionStarted) {
                 startShooting();
             }
-            if (waited(RedAutoSettings.times.SHOOT)) {
+            if (waited(Times.SHOOT)) {
                 stopFeeding();
                 follower.follow(upperScoreToUpperFlower());
                 goToStep(Step.COLLECT_UPPER_FLOWER);
@@ -199,7 +303,7 @@ public class Red_V1_Solo extends OpMode {
             if (!actionStarted) {
                 startCollecting();
             }
-            if (waited(RedAutoSettings.times.COLLECT_FLOWER)) {
+            if (waited(Times.COLLECT_FLOWER)) {
                 stopFeeding();
                 follower.follow(upperFlowerToLowerFlower());
                 goToStep(Step.COLLECT_LOWER_FLOWER);
@@ -213,7 +317,7 @@ public class Red_V1_Solo extends OpMode {
             if (!actionStarted) {
                 startCollecting();
             }
-            if (waited(RedAutoSettings.times.COLLECT_FLOWER)) {
+            if (waited(Times.COLLECT_FLOWER)) {
                 stopFeeding();
                 follower.follow(lowerFlowerToLowerScore());
                 goToStep(Step.SHOOT_LOWER);
@@ -227,7 +331,7 @@ public class Red_V1_Solo extends OpMode {
             if (!actionStarted) {
                 startShooting();
             }
-            if (waited(RedAutoSettings.times.SHOOT)) {
+            if (waited(Times.SHOOT)) {
                 stopFeeding();
                 follower.follow(lowerScoreToParking());
                 goToStep(Step.PARK);
@@ -304,21 +408,21 @@ public class Red_V1_Solo extends OpMode {
 
     // ================= 5. POSES AND PATHS =================
 
-    /** Turns the numbers in RedAutoSettings into poses. Runs every time you press INIT. */
+    /** Turns the tuning numbers into poses. Runs every time you press INIT. */
     private void buildPoses() {
-        start = p.of(RedAutoSettings.start.X, RedAutoSettings.start.Y, RedAutoSettings.start.HEADING);
-        pollen = p.of(RedAutoSettings.pollen.X, RedAutoSettings.pollen.Y, RedAutoSettings.pollen.HEADING);
-        upperScore = p.of(RedAutoSettings.upperScore.X, RedAutoSettings.upperScore.Y, RedAutoSettings.upperScore.HEADING);
-        upperFlower = p.of(RedAutoSettings.upperFlower.X, RedAutoSettings.upperFlower.Y, RedAutoSettings.upperFlower.HEADING);
-        lowerFlower = p.of(RedAutoSettings.lowerFlower.X, RedAutoSettings.lowerFlower.Y, RedAutoSettings.lowerFlower.HEADING);
-        lowerScore = p.of(RedAutoSettings.lowerScore.X, RedAutoSettings.lowerScore.Y, RedAutoSettings.lowerScore.HEADING);
-        parking = p.of(RedAutoSettings.parking.X, RedAutoSettings.parking.Y, RedAutoSettings.parking.HEADING);
+        start = p.of(StartPose.X, StartPose.Y, StartPose.HEADING);
+        pollen = p.of(PollenPose.X, PollenPose.Y, PollenPose.HEADING);
+        upperScore = p.of(UpperScorePose.X, UpperScorePose.Y, UpperScorePose.HEADING);
+        upperFlower = p.of(UpperFlowerPose.X, UpperFlowerPose.Y, UpperFlowerPose.HEADING);
+        lowerFlower = p.of(LowerFlowerPose.X, LowerFlowerPose.Y, LowerFlowerPose.HEADING);
+        lowerScore = p.of(LowerScorePose.X, LowerScorePose.Y, LowerScorePose.HEADING);
+        parking = p.of(ParkingPose.X, ParkingPose.Y, ParkingPose.HEADING);
 
         // Heading does not matter for curve points, so it is 0
-        curveToUpperScore = p.of(RedAutoSettings.curveToUpperScore.X, RedAutoSettings.curveToUpperScore.Y, 0);
-        curveToUpperFlower = p.of(RedAutoSettings.curveToUpperFlower.X, RedAutoSettings.curveToUpperFlower.Y, 0);
-        curveToLowerFlowerA = p.of(RedAutoSettings.curveToLowerFlowerA.X, RedAutoSettings.curveToLowerFlowerA.Y, 0);
-        curveToLowerFlowerB = p.of(RedAutoSettings.curveToLowerFlowerB.X, RedAutoSettings.curveToLowerFlowerB.Y, 0);
+        curveToUpperScore = p.of(CurveToUpperScore.X, CurveToUpperScore.Y, 0);
+        curveToUpperFlower = p.of(CurveToUpperFlower.X, CurveToUpperFlower.Y, 0);
+        curveToLowerFlowerA = p.of(CurveToLowerFlowerA.X, CurveToLowerFlowerA.Y, 0);
+        curveToLowerFlowerB = p.of(CurveToLowerFlowerB.X, CurveToLowerFlowerB.Y, 0);
     }
 
     // line/curve = where the robot drives. linear = which way it faces, from -> to.
